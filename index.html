@@ -41,14 +41,14 @@ a{color:var(--l)}
 <h2>Bem-vindo!</h2>
 <p>São 90 dias para ler todo o Novo Testamento juntos, de 01/01 a 31/03 de 2027, e ter ainda mais fome por Jesus e por Sua Palavra.</p>
 <ol><li><b>Leia</b> a passagem do dia.</li><li><b>Ore a Palavra</b> com a confissão.</li><li><b>Anote</b> o que Deus falou com você.</li><li><b>Marque</b> o dia como lido.</li></ol>
-<p><button class="on" data-abrir="comecar">Começar a ler</button> <button data-abrir="dia">Ir para a leitura do dia</button></p>
+<p><button class="on" data-abrir="comecar">Começar a ler</button> <button data-abrir="dia">Ir para a leitura do dia</button> <button data-abrir="ranking">Ver ranking do grupo</button></p>
 <h2>Como participar</h2>
 <details><summary>Propósito e orientações</summary>
 <p>Incentivar os jovens a terem ainda mais fome por Jesus e por Sua Palavra.</p>
 <ul><li>Tenha uma Bíblia física, numa versão que você compreenda bem.</li><li>Anote, rabisque e desenhe o que chamar sua atenção.</li><li>Reserve um tempo exclusivo para o devocional e para confessar a Palavra.</li><li>Assista aos vídeos devocionais no YouTube.</li><li>Compartilhe dúvidas e reflexões no nosso grupo de WhatsApp.</li></ul></details>
 </section>
 <div id="app" hidden>
-<p><button data-abrir="inicio">Voltar ao início</button></p>
+<p><button data-abrir="inicio">Voltar ao início</button> <button data-abrir="ranking">Ver ranking</button></p>
 <section id="hoje"></section>
 <h2>Seu progresso</h2>
 <progress id="barra" max="90" value="0" aria-label="Progresso"></progress>
@@ -59,7 +59,8 @@ a{color:var(--l)}
 <p><i>“Jovens, eu lhes escrevi, porque vocês são fortes, e em vocês a Palavra de Deus permanece e vocês venceram o Maligno.”</i> (1 João 2:14)</p>
 <p><a href="https://instagram.com/jovensfortes.fmts" target="_blank" rel="noopener">@jovensfortes.fmts</a></p>
 </div>
-<section id="ranking">
+<section id="ranking" hidden>
+<p><button data-abrir="inicio">Voltar ao início</button> <button data-abrir="dia">Leitura do dia</button></p>
 <h2>Ranking do grupo</h2>
 <div id="entrar">
 <p>Use um apelido (não coloque nome completo) e um PIN de 4 a 8 números. A lista é pública. Guarde o PIN.</p>
@@ -70,7 +71,8 @@ a{color:var(--l)}
 <p id="logado" hidden></p>
 <p id="msg" role="status"></p>
 <div id="lista"></div>
-<p><button data-rank="atualizar">Atualizar lista</button></p>
+<p><button data-rank="atualizar">Atualizar lista</button> <button class="on" data-rank="compartilhar">Compartilhar ranking</button></p>
+<p id="enviado" role="status"></p>
 </section>
 </main>
 <script>
@@ -106,11 +108,10 @@ const data=n=>new Date(2027,0,n+1).toLocaleDateString('pt-BR',{day:'2-digit',mon
 const agora=new Date(),passou=Math.round((new Date(agora.getFullYear(),agora.getMonth(),agora.getDate())-new Date(2027,0,1))/864e5);
 let sel=Math.min(89,Math.max(0,passou));
 const botao=n=>`<button data-n="${n}" class="${e.lidos[n]?'on':''}" aria-pressed="${!!e.lidos[n]}">${e.lidos[n]?'✓ Lido':'Marcar lido'}</button>`;
-const YT={0:"12fUHTbBw2o",1:"v2pCb4FZjRA",2:"18usASWdcp4",3:"Wa3nbx0H6ak",4:"WiPJtBlq55o",5:"kdufWAR-GSo",6:"8PtqjVXfaSc",7:"UtuQ9ue6rH0",8:"OwCCHsMzMlw",9:"rlnJ2DQBM7w",10:"AbCtuoVgpD4",11:"imMIYZNDnmc",12:"imMIYZNDnmc",13:"RV6dA4oMJlw",14:"dZBIsBj97g8",15:"XJcIYnMP7nk",16:"hoVf7y81V1g",18:"KkQ2amQytTc",19:"RdI0Bl4zq4k",21:"K1BwckoYRUw",22:"i8g4nnDQawE",26:"-0DtD5sD9Vs",27:"I813P7DmSHE",28:"E5rMRV8oMxY",29:"Uem-qZ7mINo",30:"kSCVLJxfifs",31:"oyfMGRqAePQ",32:"aEpXlFbgJeY",33:"6u0jOl7SCNQ",34:"NmOloRgnvh8",36:"uo3rtMcd9_I",37:"TrD1Ptj-erI",38:"X5-tgam51fw",41:"5x-n_EVKFa4",42:"-bRhLZcNcKA",43:"NA5I7eZOQ-8",44:"S7e7fagwqnk",45:"KQGZoQAJ5E0",46:"zAZDjbTkXr8",47:"6SsrzvIsP8w",48:"jOyBCr9vrEY",49:"s4Wud2p1428",50:"zdPE7WtAbUY",53:"ucBdm0YfhcE",54:"vqtwZg8TxIo",55:"BdFejv_IkzM",67:"WIDCalyejwo",68:"HdiVlD0k0zc",70:"ZDAXeLcJgFk"},SP={0:"2eQoJFyDF1xDfUXEanXzmi",1:"4g7GmVLp5jz0vYYPd4C8Pc",2:"6Ms8lCHVnxLMhdRMwBBob1",3:"3TGz8vWyY2CzbG1Cnz2YbB",4:"76SGKVLnwdxzY3oki3eHjD",5:"2ORz44jJYKKtIChM9sdJvw",6:"6bdoL4wHQt5CpiiiSVGa22",7:"4Gk8ltyCFJGotOlEXT7LCU",8:"58dQL4XxJ1dYo7nooR4vhF",9:"6yqdHKnWmewTSBJ7F0UqXN",10:"4K3zPUtbNQJZxIg6wbxR14",11:"5lLJqU9qsXsLDLYHO6v4f6",12:"5BxUHv7i3bGUfTGpJOnGTG",13:"3523kdME2BpCUlJstluqJU",14:"6QHVmNp1UyEhHUi1czwNAZ",15:"17DMk2N8fOVWGbgZAHEkG2",16:"5E4JTrxl3ysJKIYX3UEl7j",17:"0aopAi5AVXaBwSqudvaZbn",18:"3aKfp9BF1YG2AcMenLJC1B",19:"1HVHstS0WI1ry17eSvKw8J",20:"3nlnxaMX5incNnz72mDmJ3",21:"4YnZ0V5cpIj0tgDEIglTE1",22:"7eWyolHtBnfACQPJWfTGK6",25:"7fi87AKngLOPc9t1Txax0T",26:"5sz5m5gCRujQ3URoxEhT0x",27:"1Z8hs2xcekVvb1ohOHCQbs",28:"50TB4hPhz8X4c2hM00Lkhc",29:"2XYyFbMRWDPpKsQ2qgoaqw",30:"0hcndHZEdXig0F9LsDIgKO",31:"0TIuAbyY6RfDhx8zpTC2dP",33:"7d895snik52I5oFDlBSpGz",34:"6FLHyd7HiQtxsPLAfmf6XC",35:"1kP7fzjTPaJnHRbnSyqD1W",36:"5SasaV7qanlqt81Yv4wcYE",37:"11P5zUJrD4S6C9IkLtD4vw",42:"7usMuPBJbCD8WN2lJ6V0Dq",43:"4YZY587Bk9jZ5k6KOIJ9MQ",44:"4QdRqKHyhcYONTH92wjqph",46:"4feQnKbhhMiGhsCZzYSNeI",48:"3T0jZP7CMdsSHtJ6Q1QYKo",49:"77E7MT6TJ0hfyudIAJfESq",50:"4RfKExdUFhrG1njTvlZlZC"};
+const YT={0:"12fUHTbBw2o",1:"v2pCb4FZjRA",2:"18usASWdcp4",3:"Wa3nbx0H6ak",4:"WiPJtBlq55o",5:"kdufWAR-GSo",6:"8PtqjVXfaSc",7:"UtuQ9ue6rH0",8:"OwCCHsMzMlw",9:"rlnJ2DQBM7w",10:"AbCtuoVgpD4",12:"imMIYZNDnmc",13:"RV6dA4oMJlw",14:"dZBIsBj97g8",15:"XJcIYnMP7nk",16:"hoVf7y81V1g",18:"KkQ2amQytTc",19:"RdI0Bl4zq4k",21:"K1BwckoYRUw",22:"i8g4nnDQawE",26:"-0DtD5sD9Vs",27:"I813P7DmSHE",28:"E5rMRV8oMxY",29:"Uem-qZ7mINo",30:"kSCVLJxfifs",31:"oyfMGRqAePQ",32:"aEpXlFbgJeY",33:"6u0jOl7SCNQ",34:"NmOloRgnvh8",36:"uo3rtMcd9_I",37:"TrD1Ptj-erI",38:"X5-tgam51fw",41:"5x-n_EVKFa4",42:"-bRhLZcNcKA",43:"NA5I7eZOQ-8",44:"S7e7fagwqnk",45:"KQGZoQAJ5E0",46:"zAZDjbTkXr8",47:"6SsrzvIsP8w",48:"jOyBCr9vrEY",49:"s4Wud2p1428",50:"zdPE7WtAbUY",53:"ucBdm0YfhcE",54:"vqtwZg8TxIo",55:"BdFejv_IkzM",67:"WIDCalyejwo",68:"HdiVlD0k0zc",70:"ZDAXeLcJgFk"},SP={0:"2eQoJFyDF1xDfUXEanXzmi",1:"4g7GmVLp5jz0vYYPd4C8Pc",2:"6Ms8lCHVnxLMhdRMwBBob1",3:"3TGz8vWyY2CzbG1Cnz2YbB",4:"76SGKVLnwdxzY3oki3eHjD",5:"2ORz44jJYKKtIChM9sdJvw",6:"6bdoL4wHQt5CpiiiSVGa22",7:"4Gk8ltyCFJGotOlEXT7LCU",8:"58dQL4XxJ1dYo7nooR4vhF",9:"6yqdHKnWmewTSBJ7F0UqXN",10:"4K3zPUtbNQJZxIg6wbxR14",11:"5lLJqU9qsXsLDLYHO6v4f6",12:"5BxUHv7i3bGUfTGpJOnGTG",13:"3523kdME2BpCUlJstluqJU",14:"6QHVmNp1UyEhHUi1czwNAZ",15:"17DMk2N8fOVWGbgZAHEkG2",16:"5E4JTrxl3ysJKIYX3UEl7j",17:"0aopAi5AVXaBwSqudvaZbn",18:"3aKfp9BF1YG2AcMenLJC1B",19:"1HVHstS0WI1ry17eSvKw8J",20:"3nlnxaMX5incNnz72mDmJ3",21:"4YnZ0V5cpIj0tgDEIglTE1",22:"7eWyolHtBnfACQPJWfTGK6",25:"7fi87AKngLOPc9t1Txax0T",26:"5sz5m5gCRujQ3URoxEhT0x",27:"1Z8hs2xcekVvb1ohOHCQbs",28:"50TB4hPhz8X4c2hM00Lkhc",29:"2XYyFbMRWDPpKsQ2qgoaqw",30:"0hcndHZEdXig0F9LsDIgKO",31:"0TIuAbyY6RfDhx8zpTC2dP",33:"7d895snik52I5oFDlBSpGz",34:"6FLHyd7HiQtxsPLAfmf6XC",35:"1kP7fzjTPaJnHRbnSyqD1W",36:"5SasaV7qanlqt81Yv4wcYE",37:"11P5zUJrD4S6C9IkLtD4vw",42:"7usMuPBJbCD8WN2lJ6V0Dq",43:"4YZY587Bk9jZ5k6KOIJ9MQ",44:"4QdRqKHyhcYONTH92wjqph",46:"4feQnKbhhMiGhsCZzYSNeI",48:"3T0jZP7CMdsSHtJ6Q1QYKo",49:"77E7MT6TJ0hfyudIAJfESq",50:"4RfKExdUFhrG1njTvlZlZC"};
 const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const devo=n=>`<h3>Orando a Palavra</h3>${C.m[n].map(i=>`<details ${C.m[n].length==1?'open':''}><summary>${esc(C.d[i][0])}</summary>${C.d[i][1].map(p=>`<p>${esc(p)}</p>`).join('')}</details>`).join('')}
 <p><a href="${YT[n]?'https://www.youtube.com/watch?v='+YT[n]:'https://youtube.com/playlist?list=PLeAQWDqEw6fdkUmwERKZ9g6GTRcSMoHZg'}" target="_blank" rel="noopener">${YT[n]?'▶ Assistir ao vídeo do dia':'Ver o canal no YouTube'}</a><br><a href="https://open.spotify.com/${SP[n]?'episode/'+SP[n]:'show/3rU15WfbpoGg0wH10vpUte'}" target="_blank" rel="noopener">${SP[n]?'♫ Ouvir o áudio do dia':'Ver o canal no Spotify'}</a></p>`;
-const texto=n=>`Jovens Fortes 2027 - Dia ${n+1}: ${dias[n].t}\n\n${C.m[n].map(i=>C.d[i][1].join('\n\n')).join('\n\n')}\n\nhttps://jovens-fortes.vercel.app/#dia-${n+1}`;
 const fotos=n=>(n==69?[71,72]:[n<69?n+2:n+3]).map(p=>`cards/p${p}.jpg`);
 let prontas=[];
 function carregar(n){
@@ -120,13 +121,12 @@ Promise.all(fotos(n).map(async f=>{const r=await fetch(f);if(!r.ok)throw 0;retur
 async function compartilhar(){
 if(prontas.length&&navigator.canShare&&navigator.canShare({files:prontas})){
 try{await navigator.share({files:prontas})}catch(x){if(x.name!='AbortError')$('copiado').textContent='Não deu certo. Baixe a imagem e publique.'}
-}else $('copiado').textContent='Baixe a imagem e publique na rede que quiser.';
+}else $('copiado').textContent='Este navegador não compartilha imagens. Toque em Baixar imagem e publique no WhatsApp ou na rede que quiser.';
 }
 function hoje(){
 const d=dias[sel];
-$('hoje').innerHTML=`${passou<0?`Começamos em 01/01/2027. Faltam ${-passou} dia${passou<-1?'s':''}.<br>`:''}Dia ${sel+1}, ${data(sel)}<strong>${d.t}</strong><p>${L[d.i][1]}</p>${botao(sel)}${devo(sel)}
-<p><a href="https://wa.me/?text=${encodeURIComponent(texto(sel))}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></p>${fotos(sel).map(f=>`<p><img src="${f}" alt="Card do devocional do dia ${sel+1}" loading="lazy" style="width:100%;border-radius:14px;background:#fff"></p><p><a href="${f}" download>Baixar imagem</a></p>`).join('')}<p><button data-share>Compartilhar imagem do dia</button> <span id="copiado" role="status"></span></p>
-<p><label for="nota">Minhas anotações do dia ${sel+1}</label><textarea id="nota"></textarea></p><button data-v="-1">Dia anterior</button> <button data-v="1">Próximo dia</button>`;
+$('hoje').innerHTML=`${passou<0?`Começamos em 01/01/2027. Faltam ${-passou} dia${passou<-1?'s':''}.<br>`:''}Dia ${sel+1}, ${data(sel)}<strong>${d.t}</strong><p>${L[d.i][1]}</p>${devo(sel)}${fotos(sel).map(f=>`<p><img src="${f}" alt="Card do devocional do dia ${sel+1}" loading="lazy" style="width:100%;border-radius:14px;background:#fff"></p><p><a href="${f}" download>Baixar imagem</a></p>`).join('')}<p><button class="on" data-share>Espalhar o Evangelho</button> <span id="copiado" role="status"></span></p>
+<p><label for="nota">Minhas anotações do dia ${sel+1}</label><textarea id="nota"></textarea></p><p>${botao(sel)}</p><button data-v="-1">Dia anterior</button> <button data-v="1">Próximo dia</button>`;
 carregar(sel);
 $('nota').value=e.notas[sel]||'';
 $('nota').oninput=ev=>{e.notas[sel]=ev.target.value;salvar()};
@@ -143,28 +143,29 @@ document.addEventListener('click',ev=>{
 const a=ev.target.closest('[data-n],[data-v],[data-ir],[data-abrir],[data-share]');if(!a)return;
 const {n,v,ir,abrir}=a.dataset;
 if(a.dataset.share!=null)compartilhar();
-else if(abrir){if(abrir!='inicio'){sel=abrir=='comecar'?0:Math.min(89,Math.max(0,passou));hoje()}tela(abrir!='inicio');scrollTo(0,0)}
+else if(abrir){if(abrir=='comecar'||abrir=='dia'){sel=abrir=='comecar'?0:Math.min(89,Math.max(0,passou));hoje()}tela(abrir=='comecar'||abrir=='dia'?'app':abrir);scrollTo(0,0)}
 else if(n!=null){e.lidos[n]=!e.lidos[n];salvar();plano();hoje()}
 else{ev.preventDefault();sel=ir!=null?+ir:Math.min(89,Math.max(0,sel+ +v));hoje();if(ir!=null)$('hoje').scrollIntoView()}
 });
-const tela=ler=>{$('inicio').hidden=ler;$('app').hidden=!ler};
+const tela=v=>{$('inicio').hidden=v!='inicio';$('app').hidden=v!='app';$('ranking').hidden=v!='ranking'};
 const link=+(location.hash.match(/^#dia-(\d+)$/)||[])[1];
-if(link>=1&&link<=90){sel=link-1;tela(true)}
+if(link>=1&&link<=90){sel=link-1;tela('app')}
 const API='https://cjkzjsnoyjdfzlnfjrvn.supabase.co/rest/v1/rpc/',KEY='sb_publishable_D6UEqxF6DW06FL2qZxRZKg_Qae0fo91';
 const ERROS={pin:'Apelido já usado ou PIN incorreto.',bloqueado:'Muitas tentativas. Aguarde 15 minutos.',formato:'Use um apelido de 2 a 20 letras e um PIN de 4 a 8 números.',nao_existe:'Apelido não encontrado.'};
 let conta=null,pronto=false,fila=Promise.resolve();
-try{conta=JSON.parse(localStorage.getItem('jf27r'))}catch(x){}
+try{conta=JSON.parse(localStorage.getItem('jf27r2'))}catch(x){}
 const aviso=t=>$('msg').textContent=t;
 async function rpc(f,b){const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})});if(!r.ok)throw 0;return r.json()}
-const guardar=()=>{try{localStorage.setItem('jf27r',JSON.stringify(conta))}catch(x){}};
+const guardar=()=>{try{localStorage.setItem('jf27r2',JSON.stringify(conta))}catch(x){}};
 function painel(){$('entrar').hidden=!!conta;$('logado').hidden=!conta;if(conta)$('logado').innerHTML=`Você está no ranking como <b>${esc(conta.a)}</b>. <button data-rank="sair">Sair</button>`}
 async function listar(){
 try{const l=await rpc('jf_ranking');
 $('lista').innerHTML=l.length?`<table><tr><th>Apelido</th><th>Dias lidos</th><th>Situação</th></tr>${l.map(x=>`<tr><td>${esc(x.apelido)}</td><td>${x.total}</td><td>${passou<0?'Aguardando início':x.em_dia?'Em dia ✅':'Retomando 💪'}</td></tr>`).join('')}</table>`:'<p>Ninguém entrou ainda. Seja o primeiro!</p>'}
 catch(x){$('lista').textContent='Não foi possível carregar a lista agora.'}
 }
-async function entrar(c){
-const r=await rpc('jf_entrar',{p_apelido:c.a,p_pin:c.p});
+async function entrar(c,novo){
+const r=await rpc(novo?'jf_entrar':'jf_carregar',{p_apelido:c.a,p_pin:c.p});
+if(r.erro=='nao_existe'){conta=null;try{localStorage.removeItem('jf27r2')}catch(x){}painel();aviso('O ranking foi reiniciado. Entre novamente para participar.');return false}
 if(r.erro){aviso(ERROS[r.erro]);return false}
 r.lidos.forEach(d=>e.lidos[d-1]=true);conta=c;pronto=true;guardar();salvar();plano();hoje();painel();return true
 }
@@ -182,10 +183,13 @@ const a=ev.target.closest('[data-rank],[data-n]');if(!a)return;
 if(a.dataset.n!=null){sincronizar();return}
 const r=a.dataset.rank;
 if(r=='atualizar')listar();
-if(r=='entrar'){aviso('Entrando...');try{if(await entrar({a:$('apelido').value.trim(),p:$('pin').value})){$('pin').value='';sincronizar()}}catch(x){aviso('Não foi possível entrar agora. Tente mais tarde.')}}
+if(r=='compartilhar'){const t='Ranking de leitura dos Jovens Fortes 2027. Veja quem está em dia e participe: https://jovens-fortes.vercel.app/#ranking';
+try{if(navigator.share)await navigator.share({text:t});else location.href='https://wa.me/?text='+encodeURIComponent(t)}catch(x){if(x.name!='AbortError')$('enviado').textContent='Não foi possível compartilhar agora.'}}
+if(r=='entrar'){aviso('Entrando...');try{if(await entrar({a:$('apelido').value.trim(),p:$('pin').value},true)){$('pin').value='';sincronizar()}}catch(x){aviso('Não foi possível entrar agora. Tente mais tarde.')}}
 if(r=='sair'){if(!await sincronizar()){aviso('Conecte-se à internet antes de sair, para não perder suas leituras.');return}
-conta=null;pronto=false;e.lidos={};try{localStorage.removeItem('jf27r')}catch(x){}salvar();plano();hoje();painel();aviso('')}
+conta=null;pronto=false;e.lidos={};try{localStorage.removeItem('jf27r2')}catch(x){}salvar();plano();hoje();painel();aviso('')}
 });
+if(location.hash=='#ranking')tela('ranking');
 hoje();plano();salvar();painel();listar();sincronizar();
 </script>
 </body>
