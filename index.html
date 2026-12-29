@@ -96,16 +96,23 @@ const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const devo=n=>`<h3>Orando a Palavra</h3>${C.m[n].map(i=>`<details ${C.m[n].length==1?'open':''}><summary>${esc(C.d[i][0])}</summary>${C.d[i][1].map(p=>`<p>${esc(p)}</p>`).join('')}</details>`).join('')}
 <p><a href="${YT[n]?'https://www.youtube.com/watch?v='+YT[n]:'https://youtube.com/playlist?list=PLeAQWDqEw6fdkUmwERKZ9g6GTRcSMoHZg'}" target="_blank" rel="noopener">${YT[n]?'▶ Assistir ao vídeo do dia':'Ver o canal no YouTube'}</a><br><a href="https://open.spotify.com/${SP[n]?'episode/'+SP[n]:'show/3rU15WfbpoGg0wH10vpUte'}" target="_blank" rel="noopener">${SP[n]?'♫ Ouvir o áudio do dia':'Ver o canal no Spotify'}</a></p>`;
 const texto=n=>`Jovens Fortes 2027 - Dia ${n+1}: ${dias[n].t}\n\n${C.m[n].map(i=>C.d[i][1].join('\n\n')).join('\n\n')}\n\nhttps://jovens-fortes.vercel.app/#dia-${n+1}`;
+const fotos=n=>(n==69?[71,72]:[n<69?n+2:n+3]).map(p=>`cards/p${p}.jpg`);
+let prontas=[];
+function carregar(n){
+prontas=[];
+Promise.all(fotos(n).map(async f=>{const r=await fetch(f);if(!r.ok)throw 0;return new File([await r.blob()],'jf27-dia-'+(n+1)+'-'+f.split('/')[1],{type:'image/jpeg'})})).then(x=>{if(n==sel)prontas=x}).catch(()=>{});
+}
 async function compartilhar(){
-const t=texto(sel);
-try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);$('copiado').textContent='Texto copiado. Cole onde quiser.'}}
-catch(x){if(x.name!='AbortError')$('copiado').textContent='Não foi possível compartilhar. Use o WhatsApp.'}
+if(prontas.length&&navigator.canShare&&navigator.canShare({files:prontas})){
+try{await navigator.share({files:prontas})}catch(x){if(x.name!='AbortError')$('copiado').textContent='Não deu certo. Baixe a imagem e publique.'}
+}else $('copiado').textContent='Baixe a imagem e publique na rede que quiser.';
 }
 function hoje(){
 const d=dias[sel];
 $('hoje').innerHTML=`${passou<0?`Começamos em 01/01/2027. Faltam ${-passou} dia${passou<-1?'s':''}.<br>`:''}Dia ${sel+1}, ${data(sel)}<strong>${d.t}</strong><p>${L[d.i][1]}</p>${botao(sel)}${devo(sel)}
-<p><a href="https://wa.me/?text=${encodeURIComponent(texto(sel))}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></p><p><button data-share>Compartilhar em outras redes</button> <span id="copiado" role="status"></span></p>
+<p><a href="https://wa.me/?text=${encodeURIComponent(texto(sel))}" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></p>${fotos(sel).map(f=>`<p><img src="${f}" alt="Card do devocional do dia ${sel+1}" loading="lazy" style="width:100%;border-radius:14px;background:#fff"></p><p><a href="${f}" download>Baixar imagem</a></p>`).join('')}<p><button data-share>Compartilhar imagem do dia</button> <span id="copiado" role="status"></span></p>
 <p><label for="nota">Minhas anotações do dia ${sel+1}</label><textarea id="nota"></textarea></p><button data-v="-1">Dia anterior</button> <button data-v="1">Próximo dia</button>`;
+carregar(sel);
 $('nota').value=e.notas[sel]||'';
 $('nota').oninput=ev=>{e.notas[sel]=ev.target.value;salvar()};
 }
